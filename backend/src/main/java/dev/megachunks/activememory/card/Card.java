@@ -1,11 +1,28 @@
 package dev.megachunks.activememory.card;
 
 import dev.megachunks.activememory.deck.Deck;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 
+@Entity
 public class Card {
+    @Id
+    @GeneratedValue
     private Long id;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "deck_id", nullable = false)
     private Deck deck;
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private CardKind kind;
+    @Column(nullable = false, length = 5000)
     private String content;
 
     public Card() {
